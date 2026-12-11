@@ -294,7 +294,9 @@ def fix_lsp_method_name(name: str) -> str:
     return to_upper_camel_case(name.replace("/", "_"))
 
 
-def generate_special_enum(enum_name: str, items: List[str]) -> Dict[str, List[str]]:
+def generate_special_enum(
+    enum_name: str, items: List[str], *, display: bool = False
+) -> List[str]:
     lines = [
         "#[derive(Serialize, Deserialize, PartialEq, Debug, Eq, Clone)]",
         f"pub enum {enum_name}{{",
@@ -307,6 +309,18 @@ def generate_special_enum(enum_name: str, items: List[str]) -> Dict[str, List[st
             ]
         )
     lines += ["}"]
+    if display:
+        lines += [
+            "",
+            f"impl std::fmt::Display for {enum_name} {{",
+            "    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {",
+            "        f.write_str(match self {",
+        ]
+        lines += [
+            f'            Self::{fix_lsp_method_name(item)} => "{item}",'
+            for item in items
+        ]
+        lines += ["        })", "    }", "}"]
     return lines
 
 
@@ -314,13 +328,17 @@ def generate_extra_types(spec: model.LSPModel, type_data: TypeData) -> None:
     type_data.add_type_info(
         model.ReferenceType(kind="reference", name="LSPRequestMethods"),
         "LSPRequestMethods",
-        generate_special_enum("LSPRequestMethods", [m.method for m in spec.requests]),
+        generate_special_enum(
+            "LSPRequestMethods", [m.method for m in spec.requests], display=True
+        ),
     )
     type_data.add_type_info(
         model.ReferenceType(kind="reference", name="LSPNotificationMethods"),
         "LSPNotificationMethods",
         generate_special_enum(
-            "LSPNotificationMethods", [m.method for m in spec.notifications]
+            "LSPNotificationMethods",
+            [m.method for m in spec.notifications],
+            display=True,
         ),
     )
 

@@ -281,6 +281,82 @@ pub enum LSPRequestMethods {
     WorkspaceApplyEdit,
 }
 
+impl std::fmt::Display for LSPRequestMethods {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Self::TextDocumentImplementation => "textDocument/implementation",
+            Self::TextDocumentTypeDefinition => "textDocument/typeDefinition",
+            Self::WorkspaceWorkspaceFolders => "workspace/workspaceFolders",
+            Self::WorkspaceConfiguration => "workspace/configuration",
+            Self::TextDocumentDocumentColor => "textDocument/documentColor",
+            Self::TextDocumentColorPresentation => "textDocument/colorPresentation",
+            Self::TextDocumentFoldingRange => "textDocument/foldingRange",
+            Self::WorkspaceFoldingRangeRefresh => "workspace/foldingRange/refresh",
+            Self::TextDocumentDeclaration => "textDocument/declaration",
+            Self::TextDocumentSelectionRange => "textDocument/selectionRange",
+            Self::WindowWorkDoneProgressCreate => "window/workDoneProgress/create",
+            Self::TextDocumentPrepareCallHierarchy => "textDocument/prepareCallHierarchy",
+            Self::CallHierarchyIncomingCalls => "callHierarchy/incomingCalls",
+            Self::CallHierarchyOutgoingCalls => "callHierarchy/outgoingCalls",
+            Self::TextDocumentSemanticTokensFull => "textDocument/semanticTokens/full",
+            Self::TextDocumentSemanticTokensFullDelta => "textDocument/semanticTokens/full/delta",
+            Self::TextDocumentSemanticTokensRange => "textDocument/semanticTokens/range",
+            Self::WorkspaceSemanticTokensRefresh => "workspace/semanticTokens/refresh",
+            Self::WindowShowDocument => "window/showDocument",
+            Self::TextDocumentLinkedEditingRange => "textDocument/linkedEditingRange",
+            Self::WorkspaceWillCreateFiles => "workspace/willCreateFiles",
+            Self::WorkspaceWillRenameFiles => "workspace/willRenameFiles",
+            Self::WorkspaceWillDeleteFiles => "workspace/willDeleteFiles",
+            Self::TextDocumentMoniker => "textDocument/moniker",
+            Self::TextDocumentPrepareTypeHierarchy => "textDocument/prepareTypeHierarchy",
+            Self::TypeHierarchySupertypes => "typeHierarchy/supertypes",
+            Self::TypeHierarchySubtypes => "typeHierarchy/subtypes",
+            Self::TextDocumentInlineValue => "textDocument/inlineValue",
+            Self::WorkspaceInlineValueRefresh => "workspace/inlineValue/refresh",
+            Self::TextDocumentInlayHint => "textDocument/inlayHint",
+            Self::InlayHintResolve => "inlayHint/resolve",
+            Self::WorkspaceInlayHintRefresh => "workspace/inlayHint/refresh",
+            Self::TextDocumentDiagnostic => "textDocument/diagnostic",
+            Self::WorkspaceDiagnostic => "workspace/diagnostic",
+            Self::WorkspaceDiagnosticRefresh => "workspace/diagnostic/refresh",
+            Self::TextDocumentInlineCompletion => "textDocument/inlineCompletion",
+            Self::WorkspaceTextDocumentContent => "workspace/textDocumentContent",
+            Self::WorkspaceTextDocumentContentRefresh => "workspace/textDocumentContent/refresh",
+            Self::ClientRegisterCapability => "client/registerCapability",
+            Self::ClientUnregisterCapability => "client/unregisterCapability",
+            Self::Initialize => "initialize",
+            Self::Shutdown => "shutdown",
+            Self::WindowShowMessageRequest => "window/showMessageRequest",
+            Self::TextDocumentWillSaveWaitUntil => "textDocument/willSaveWaitUntil",
+            Self::TextDocumentCompletion => "textDocument/completion",
+            Self::CompletionItemResolve => "completionItem/resolve",
+            Self::TextDocumentHover => "textDocument/hover",
+            Self::TextDocumentSignatureHelp => "textDocument/signatureHelp",
+            Self::TextDocumentDefinition => "textDocument/definition",
+            Self::TextDocumentReferences => "textDocument/references",
+            Self::TextDocumentDocumentHighlight => "textDocument/documentHighlight",
+            Self::TextDocumentDocumentSymbol => "textDocument/documentSymbol",
+            Self::TextDocumentCodeAction => "textDocument/codeAction",
+            Self::CodeActionResolve => "codeAction/resolve",
+            Self::WorkspaceSymbol => "workspace/symbol",
+            Self::WorkspaceSymbolResolve => "workspaceSymbol/resolve",
+            Self::TextDocumentCodeLens => "textDocument/codeLens",
+            Self::CodeLensResolve => "codeLens/resolve",
+            Self::WorkspaceCodeLensRefresh => "workspace/codeLens/refresh",
+            Self::TextDocumentDocumentLink => "textDocument/documentLink",
+            Self::DocumentLinkResolve => "documentLink/resolve",
+            Self::TextDocumentFormatting => "textDocument/formatting",
+            Self::TextDocumentRangeFormatting => "textDocument/rangeFormatting",
+            Self::TextDocumentRangesFormatting => "textDocument/rangesFormatting",
+            Self::TextDocumentOnTypeFormatting => "textDocument/onTypeFormatting",
+            Self::TextDocumentRename => "textDocument/rename",
+            Self::TextDocumentPrepareRename => "textDocument/prepareRename",
+            Self::WorkspaceExecuteCommand => "workspace/executeCommand",
+            Self::WorkspaceApplyEdit => "workspace/applyEdit",
+        })
+    }
+}
+
 #[derive(Serialize, Deserialize, PartialEq, Debug, Eq, Clone)]
 pub enum LSPNotificationMethods {
     #[serde(rename = "workspace/didChangeWorkspaceFolders")]
@@ -335,6 +411,39 @@ pub enum LSPNotificationMethods {
     CancelRequest,
     #[serde(rename = "$/progress")]
     Progress,
+}
+
+impl std::fmt::Display for LSPNotificationMethods {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Self::WorkspaceDidChangeWorkspaceFolders => "workspace/didChangeWorkspaceFolders",
+            Self::WindowWorkDoneProgressCancel => "window/workDoneProgress/cancel",
+            Self::WorkspaceDidCreateFiles => "workspace/didCreateFiles",
+            Self::WorkspaceDidRenameFiles => "workspace/didRenameFiles",
+            Self::WorkspaceDidDeleteFiles => "workspace/didDeleteFiles",
+            Self::NotebookDocumentDidOpen => "notebookDocument/didOpen",
+            Self::NotebookDocumentDidChange => "notebookDocument/didChange",
+            Self::NotebookDocumentDidSave => "notebookDocument/didSave",
+            Self::NotebookDocumentDidClose => "notebookDocument/didClose",
+            Self::Initialized => "initialized",
+            Self::Exit => "exit",
+            Self::WorkspaceDidChangeConfiguration => "workspace/didChangeConfiguration",
+            Self::WindowShowMessage => "window/showMessage",
+            Self::WindowLogMessage => "window/logMessage",
+            Self::TelemetryEvent => "telemetry/event",
+            Self::TextDocumentDidOpen => "textDocument/didOpen",
+            Self::TextDocumentDidChange => "textDocument/didChange",
+            Self::TextDocumentDidClose => "textDocument/didClose",
+            Self::TextDocumentDidSave => "textDocument/didSave",
+            Self::TextDocumentWillSave => "textDocument/willSave",
+            Self::WorkspaceDidChangeWatchedFiles => "workspace/didChangeWatchedFiles",
+            Self::TextDocumentPublishDiagnostics => "textDocument/publishDiagnostics",
+            Self::SetTrace => "$/setTrace",
+            Self::LogTrace => "$/logTrace",
+            Self::CancelRequest => "$/cancelRequest",
+            Self::Progress => "$/progress",
+        })
+    }
 }
 
 #[derive(Serialize, Deserialize, PartialEq, Debug, Eq, Clone)]

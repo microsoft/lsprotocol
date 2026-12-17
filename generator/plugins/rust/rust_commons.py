@@ -257,9 +257,9 @@ def generate_special_types(model: model.LSPModel, types: TypeData) -> None:
                     "}",
                 ]
             elif type_def.name == "LSPObject":
-                lines += ["type LSPObject = serde_json::Value;"]
+                lines += ["pub type LSPObject = serde_json::Value;"]
             elif type_def.name == "LSPArray":
-                lines += ["type LSPArray = Vec<LSPAny>;"]
+                lines += ["pub type LSPArray = Vec<LSPAny>;"]
             elif type_def.name == "SelectionRange":
                 lines += [
                     "#[derive(Serialize, Deserialize, PartialEq, Debug, Eq, Clone)]",

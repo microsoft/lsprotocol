@@ -122,11 +122,11 @@ pub enum LSPAny {
 
 /// LSP object definition.
 /// @since 3.17.0
-type LSPObject = serde_json::Value;
+pub type LSPObject = serde_json::Value;
 
 /// LSP arrays.
 /// @since 3.17.0
-type LSPArray = Vec<LSPAny>;
+pub type LSPArray = Vec<LSPAny>;
 
 /// A selection range represents a part of a selection hierarchy. A selection range
 /// may have a parent selection range that contains it.
